@@ -1,0 +1,12 @@
+[theme]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F5F7"
+primaryColor = "#2563EB"
+textColor = "#1F2933"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+address = "localhost"
