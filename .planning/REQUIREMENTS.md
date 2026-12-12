@@ -57,9 +57,11 @@ Requirements for initial release. Each maps to exactly one roadmap phase.
 - [ ] **DOC-01**: README covers setup, one-command run, annotation workflow, data layout, and known limitations
 - [ ] **DOC-02**: Annotation guidelines define the criteria hierarchy, tie/`both_bad` policy, reason standard, and position-bias handling, with positive and negative examples
 - [ ] **DOC-03**: Data contract documents both schemas, invariants, canonical `a`/`b` semantics, validation rules, and versioning policy
-- [ ] **TEST-01**: pytest covers loader validation, append durability, duplicate prevention, resume, undo, orientation mapping, manifest guard, validation, and export, including crash-injection cases
-- [ ] **TEST-02**: Headless Streamlit `AppTest` covers submit → persist → advance, invalid reason, resume, and undo; an AST test proves the core never imports Streamlit; `uv run pytest` passes
-- [ ] **TEST-03**: `uv run ruff check` and `uv run ruff format --check` pass with `target-version = "py312"`
+- [ ] **TEST-01**: pytest covers loader validation, append durability, duplicate prevention, and resume
+- [ ] **TEST-02**: pytest covers orientation mapping, undo atomicity, manifest guard, tail repair, and crash-injection cases
+- [ ] **TEST-03**: pytest covers validation CLI and export golden bytes, counts, and exclusion reconciliation
+- [ ] **TEST-04**: Headless `AppTest` covers submit → persist → advance, invalid reason, resume, and undo; an AST test proves the core never imports Streamlit; `uv run pytest` passes
+- [ ] **TEST-05**: `uv run ruff check` and `uv run ruff format --check` pass with `target-version = "py312"`
 
 ### Collection & Release
 
@@ -116,9 +118,9 @@ Which phases cover which requirements. Populated during roadmap creation.
 | *(populated by roadmapper)* | — | — |
 
 **Coverage:**
-- v1 requirements: 40 total
+- v1 requirements: 42 total
 - Mapped to phases: 0
-- Unmapped: 40 ⚠️
+- Unmapped: 42 ⚠️
 
 ## Definition of Done
 
