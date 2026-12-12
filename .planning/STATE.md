@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Phase 1 UI-SPEC approved
-last_updated: "2026-12-12T05:05:24.368Z"
-last_activity: 2026-12-12 -- Phase 1 planning complete
+stopped_at: Completed 01-01-SUMMARY.md
+last_updated: "2026-12-12T05:16:20.857Z"
+last_activity: 2026-12-12
 progress:
   total_phases: 5
   completed_phases: 0
   total_plans: 3
-  completed_plans: 0
+  completed_plans: 1
   percent: 0
 ---
 
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-12-12)
 
 ## Current Position
 
-Phase: 1 of 5 (End-to-End Thin Slice)
-Plan: 0 of 3 in current phase
+Phase: 1 (End-to-End Thin Slice) — EXECUTING
+Plan: 2 of 3
 Status: Ready to execute
-Last activity: 2026-12-12 -- Phase 1 planning complete
+Last activity: 2026-12-12
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [███░░░░░░░] 33%
 
 ## Performance Metrics
 
@@ -52,6 +52,7 @@ Progress: [░░░░░░░░░░] 0%
 - Trend: —
 
 *Updated after each plan completion*
+| Phase 01 P01 | 9 | 3 tasks | 17 files |
 
 ## Accumulated Context
 
@@ -64,6 +65,9 @@ Recent decisions affecting current work:
 - Orientation: display order derived deterministically from run seed + `pair_id`; canonical `choice` resolved by one truth-table-proven function
 - Integrity: manifest pins raw-byte SHA-256 of `pairs.jsonl`; annotation blocked on size/hash mismatch
 - Persistence: append + flush/fsync for submit; same-directory temp + `os.replace` with bounded Windows retry for undo
+- [Phase ?]: Ruff excludes .planning so formatter/linter never touch planning documents
+- [Phase ?]: A/B are display slots; panel headers are literal A and B per D-06/D-07
+- [Phase ?]: Only the static CSS block uses unsafe_allow_html; response text renders with raw HTML disabled
 
 ### Pending Todos
 
@@ -83,6 +87,6 @@ Items acknowledged and carried forward from previous milestone close:
 
 ## Session Continuity
 
-Last session: 2026-12-12T04:56:08.900Z
-Stopped at: Phase 1 UI-SPEC approved
-Resume file: .planning/phases/01-end-to-end-thin-slice/01-UI-SPEC.md
+Last session: 2026-12-12T05:16:13.781Z
+Stopped at: Completed 01-01-SUMMARY.md
+Resume file: None

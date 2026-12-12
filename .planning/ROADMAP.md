@@ -39,7 +39,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 Plans:
 **Wave 1**
 
-- [ ] 01-01: Scaffold uv project (Python 3.12, Streamlit, Pydantic, ruff, pytest) and finalize the data contract and schema field names
+- [x] 01-01: Scaffold uv project (Python 3.12, Streamlit, Pydantic, ruff, pytest) and finalize the data contract and schema field names
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
@@ -138,7 +138,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. End-to-End Thin Slice | 0/3 | Not started | - |
+| 1. End-to-End Thin Slice | 1/3 | In Progress|  |
 | 2. Trustworthy Judgment Lifecycle | 0/3 | Not started | - |
 | 3. Dataset Factory & Exports | 0/3 | Not started | - |
 | 4. Product Polish & Docs | 0/2 | Not started | - |

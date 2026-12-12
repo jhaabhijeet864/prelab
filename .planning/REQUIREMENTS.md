@@ -9,7 +9,7 @@ Requirements for initial release. Each maps to exactly one roadmap phase.
 
 ### Dataset & Schema
 
-- [ ] **DATA-01**: App validates every `pairs.jsonl` record against schema v1 — required fields, non-empty prompt/responses, unique `pair_id` — and reports failures as `file:line: field: message`
+- [x] **DATA-01**: App validates every `pairs.jsonl` record against schema v1 — required fields, non-empty prompt/responses, unique `pair_id` — and reports failures as `file:line: field: message`
 - [ ] **DATA-02**: App creates a write-once run manifest before the first judgment, pinning raw-byte SHA-256 of `pairs.jsonl`, the orientation seed, and schema/app versions; annotation is blocked when size or hash no longer matches
 - [ ] **DATA-03**: Each judgment is one schema-v1 JSONL record with `judgment_id`, `pair_id`, monotonic `seq`, canonical `choice`, `display_order`, comparative `reason`, `annotator_id`, `pairs_sha256`, UTC ISO-8601 `timestamp`, and `schema_version`
 - [ ] **DATA-04**: App rejects a second active judgment for the same (`pair_id`, `annotator_id`) under a process lock
@@ -23,8 +23,8 @@ Requirements for initial release. Each maps to exactly one roadmap phase.
 
 ### Annotation UX
 
-- [ ] **UI-01**: User starts the app with `uv sync` then `uv run streamlit run app.py`
-- [ ] **UI-02**: User sees one prompt and two equal, scrollable response panels labeled neutrally as Response 1/2, with model identity hidden until submission
+- [x] **UI-01**: User starts the app with `uv sync` then `uv run streamlit run app.py`
+- [x] **UI-02**: User sees one prompt and two equal, scrollable response panels labeled neutrally as Response 1/2, with model identity hidden until submission
 - [ ] **UI-03**: User selects exactly one of `a`, `b`, `tie`, `both_bad` in a single form, with inline definitions for each label
 - [ ] **UI-04**: User must enter a label-aware comparative reason of at least 30 characters after trim; generic/boilerplate reasons are rejected with inline guidance and the input is preserved
 - [ ] **UI-05**: Response order is derived deterministically from the run seed and `pair_id` (not re-shuffled on rerun), recorded as `display_order`, and resolved to canonical `choice` by one function proven with an `ab`/`ba` × left/right truth table
@@ -57,11 +57,11 @@ Requirements for initial release. Each maps to exactly one roadmap phase.
 - [ ] **DOC-01**: README covers setup, one-command run, annotation workflow, data layout, and known limitations
 - [ ] **DOC-02**: Annotation guidelines define the criteria hierarchy, tie/`both_bad` policy, reason standard, and position-bias handling, with positive and negative examples
 - [ ] **DOC-03**: Data contract documents both schemas, invariants, canonical `a`/`b` semantics, validation rules, and versioning policy
-- [ ] **TEST-01**: pytest covers loader validation, append durability, duplicate prevention, and resume
+- [x] **TEST-01**: pytest covers loader validation, append durability, duplicate prevention, and resume
 - [ ] **TEST-02**: pytest covers orientation mapping, undo atomicity, manifest guard, tail repair, and crash-injection cases
 - [ ] **TEST-03**: pytest covers validation CLI and export golden bytes, counts, and exclusion reconciliation
 - [ ] **TEST-04**: Headless `AppTest` covers submit → persist → advance, invalid reason, resume, and undo; an AST test proves the core never imports Streamlit; `uv run pytest` passes
-- [ ] **TEST-05**: `uv run ruff check` and `uv run ruff format --check` pass with `target-version = "py312"`
+- [x] **TEST-05**: `uv run ruff check` and `uv run ruff format --check` pass with `target-version = "py312"`
 
 ### Collection & Release
 
@@ -115,7 +115,7 @@ Which phases cover which requirements. Populated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DATA-01 | Phase 1 | Pending |
+| DATA-01 | Phase 1 | Complete |
 | DATA-02 | Phase 2 | Pending |
 | DATA-03 | Phase 1 | Pending |
 | DATA-04 | Phase 1 | Pending |
@@ -123,8 +123,8 @@ Which phases cover which requirements. Populated during roadmap creation.
 | GEN-01 | Phase 3 | Pending |
 | GEN-02 | Phase 3 | Pending |
 | GEN-03 | Phase 3 | Pending |
-| UI-01 | Phase 1 | Pending |
-| UI-02 | Phase 1 | Pending |
+| UI-01 | Phase 1 | Complete |
+| UI-02 | Phase 1 | Complete |
 | UI-03 | Phase 1 | Pending |
 | UI-04 | Phase 2 | Pending |
 | UI-05 | Phase 2 | Pending |
@@ -148,11 +148,11 @@ Which phases cover which requirements. Populated during roadmap creation.
 | DOC-01 | Phase 4 | Pending |
 | DOC-02 | Phase 2 | Pending |
 | DOC-03 | Phase 4 | Pending |
-| TEST-01 | Phase 1 | Pending |
+| TEST-01 | Phase 1 | Complete |
 | TEST-02 | Phase 2 | Pending |
 | TEST-03 | Phase 3 | Pending |
 | TEST-04 | Phase 4 | Pending |
-| TEST-05 | Phase 1 | Pending |
+| TEST-05 | Phase 1 | Complete |
 | DSET-01 | Phase 5 | Pending |
 | DSET-02 | Phase 5 | Pending |
 | DSET-03 | Phase 5 | Pending |
