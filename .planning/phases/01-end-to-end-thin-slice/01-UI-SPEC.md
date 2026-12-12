@@ -1,7 +1,7 @@
 ---
 phase: 1
 slug: end-to-end-thin-slice
-status: draft
+status: approved
 shadcn_initialized: false
 preset: none
 created: 2026-12-12
@@ -125,6 +125,12 @@ on `#FFFFFF` ≈ 4.9:1 (passes AA for body text).
 ## Layout Contract
 
 Desktop-first, single annotated column, max content width ~960px centered.
+
+**Visual anchor:** the two A/B comparison panels are the primary focal point — they
+carry the most vertical weight and the only accent-tinted interactive control sits
+immediately below them. The prompt card is the secondary anchor (context), and the
+progress line is tertiary (status). Headings and progress must never out-weigh the
+panels visually.
 
 Top-to-bottom order (from D-01, D-06, specific ideas):
 
