@@ -11,8 +11,8 @@ Requirements for initial release. Each maps to exactly one roadmap phase.
 
 - [x] **DATA-01**: App validates every `pairs.jsonl` record against schema v1 — required fields, non-empty prompt/responses, unique `pair_id` — and reports failures as `file:line: field: message`
 - [ ] **DATA-02**: App creates a write-once run manifest before the first judgment, pinning raw-byte SHA-256 of `pairs.jsonl`, the orientation seed, and schema/app versions; annotation is blocked when size or hash no longer matches
-- [ ] **DATA-03**: Each judgment is one schema-v1 JSONL record with `judgment_id`, `pair_id`, monotonic `seq`, canonical `choice`, `display_order`, comparative `reason`, `annotator_id`, `pairs_sha256`, UTC ISO-8601 `timestamp`, and `schema_version`
-- [ ] **DATA-04**: App rejects a second active judgment for the same (`pair_id`, `annotator_id`) under a process lock
+- [x] **DATA-03**: Each judgment is one schema-v1 JSONL record with `judgment_id`, `pair_id`, monotonic `seq`, canonical `choice`, `display_order`, comparative `reason`, `annotator_id`, `pairs_sha256`, UTC ISO-8601 `timestamp`, and `schema_version`
+- [x] **DATA-04**: App rejects a second active judgment for the same (`pair_id`, `annotator_id`) under a process lock
 - [ ] **DATA-05**: Loader repairs only a truncated final fragment; any complete but invalid line is a hard error reported with its line number
 
 ### Dataset Generation
@@ -25,19 +25,19 @@ Requirements for initial release. Each maps to exactly one roadmap phase.
 
 - [x] **UI-01**: User starts the app with `uv sync` then `uv run streamlit run app.py`
 - [x] **UI-02**: User sees one prompt and two equal, scrollable response panels labeled neutrally as Response 1/2, with model identity hidden until submission
-- [ ] **UI-03**: User selects exactly one of `a`, `b`, `tie`, `both_bad` in a single form, with inline definitions for each label
+- [x] **UI-03**: User selects exactly one of `a`, `b`, `tie`, `both_bad` in a single form, with inline definitions for each label
 - [ ] **UI-04**: User must enter a label-aware comparative reason of at least 30 characters after trim; generic/boilerplate reasons are rejected with inline guidance and the input is preserved
 - [ ] **UI-05**: Response order is derived deterministically from the run seed and `pair_id` (not re-shuffled on rerun), recorded as `display_order`, and resolved to canonical `choice` by one function proven with an `ab`/`ba` × left/right truth table
-- [ ] **UI-06**: After a durable submission, the app advances to the next unjudged pair without a page reload
-- [ ] **UI-07**: On restart, the app resumes at the first unjudged pair and never re-presents a judged pair
+- [x] **UI-06**: After a durable submission, the app advances to the next unjudged pair without a page reload
+- [x] **UI-07**: On restart, the app resumes at the first unjudged pair and never re-presents a judged pair
 - [ ] **UI-08**: User can undo the latest judgment (LIFO); the pair becomes unjudged, the file is rewritten atomically, and the pair re-appears with the same orientation
-- [ ] **UI-09**: User sees judged/total, percentage, and remaining count, with release eligibility (≥50/60) shown separately from completion (60/60)
+- [x] **UI-09**: User sees judged/total, percentage, and remaining count, with release eligibility (≥50/60) shown separately from completion (60/60)
 - [ ] **UI-10**: User can open annotation guidelines with the criteria hierarchy and worked examples from inside the app
 - [ ] **UI-11**: When all pairs are judged, the app shows a completion state with dataset summary, export command, and post-run label statistics and model reveal
 
 ### Persistence
 
-- [ ] **JUDG-01**: Judgment append flushes and fsyncs before the UI confirms success; `judgment_id` is unique and `seq` is monotonic
+- [x] **JUDG-01**: Judgment append flushes and fsyncs before the UI confirms success; `judgment_id` is unique and `seq` is monotonic
 - [ ] **JUDG-02**: Undo uses a same-directory temp file, flush/fsync, close, and `os.replace` with bounded Windows retry; interruption leaves a complete old or complete new file
 - [ ] **JUDG-03**: Judgment store is a pure-Python module with no Streamlit import, testable with temp-dir fixtures and injectable clock/UUID/seed
 
@@ -117,24 +117,24 @@ Which phases cover which requirements. Populated during roadmap creation.
 |-------------|-------|--------|
 | DATA-01 | Phase 1 | Complete |
 | DATA-02 | Phase 2 | Pending |
-| DATA-03 | Phase 1 | Pending |
-| DATA-04 | Phase 1 | Pending |
+| DATA-03 | Phase 1 | Complete |
+| DATA-04 | Phase 1 | Complete |
 | DATA-05 | Phase 2 | Pending |
 | GEN-01 | Phase 3 | Pending |
 | GEN-02 | Phase 3 | Pending |
 | GEN-03 | Phase 3 | Pending |
 | UI-01 | Phase 1 | Complete |
 | UI-02 | Phase 1 | Complete |
-| UI-03 | Phase 1 | Pending |
+| UI-03 | Phase 1 | Complete |
 | UI-04 | Phase 2 | Pending |
 | UI-05 | Phase 2 | Pending |
-| UI-06 | Phase 1 | Pending |
+| UI-06 | Phase 1 | Complete |
 | UI-07 | Phase 1 | Pending |
 | UI-08 | Phase 2 | Pending |
 | UI-09 | Phase 1 | Pending |
 | UI-10 | Phase 4 | Pending |
 | UI-11 | Phase 4 | Pending |
-| JUDG-01 | Phase 1 | Pending |
+| JUDG-01 | Phase 1 | Complete |
 | JUDG-02 | Phase 2 | Pending |
 | JUDG-03 | Phase 2 | Pending |
 | VAL-01 | Phase 3 | Pending |

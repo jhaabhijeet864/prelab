@@ -44,6 +44,12 @@ CHOICE_DEFINITIONS = {
 }
 
 
+def _render_progress(view: service.AppView) -> None:
+    st.markdown(f"Judged {view.judged} of {view.total} • {view.pct}% • {view.remaining} remaining")
+    st.markdown("Release ready" if view.release_ready else "Release ready at 50")
+    st.markdown("Complete" if view.complete else "Complete at 60")
+
+
 def _render_pair(prompt: str, response_a: str, response_b: str) -> None:
     with st.container(key="prompt_card"):
         st.markdown(prompt)
@@ -80,8 +86,11 @@ def _render_form(paths: RunPaths, view: service.AppView) -> None:
     reason = st.session_state.get(f"text_reason:{pair_id}", "")
     outcome = service.submit(paths, pair_id, slot, reason, clock=None, id_factory=uuid.uuid4)
 
-    if outcome.ok or outcome.code == "already_judged":
-        st.session_state["flash"] = outcome.message
+    if outcome.ok:
+        st.session_state["flash"] = ("info", outcome.message)
+        st.rerun()
+    elif outcome.code == "already_judged":
+        st.session_state["flash"] = ("warning", outcome.message)
         st.rerun()
     else:
         st.error(outcome.message)
@@ -94,13 +103,22 @@ def main() -> None:
 
     flash = st.session_state.pop("flash", None)
     if flash:
-        st.info(flash)
+        kind, message = flash
+        if kind == "warning":
+            st.warning(message)
+        else:
+            st.info(message)
 
     paths = RunPaths.from_env()
-    view = service.open_run(paths)
+    with st.spinner("Loading pairs…"):
+        view = service.open_run(paths)
 
     if view.status == "validation_error":
-        st.error(view.errors or "The corpus could not be loaded")
+        st.markdown("### The corpus could not be loaded")
+        st.markdown("Fix these rows in pairs.jsonl, then restart the app.")
+        if view.errors:
+            for line in view.errors.splitlines():
+                st.error(line)
         return
 
     if view.status == "empty":
@@ -113,10 +131,10 @@ def main() -> None:
     if view.status == "all_judged":
         st.markdown("### All pairs judged")
         st.markdown(
-            f"Judged {view.judged} of {view.total}. "
-            "Export and full summary arrive in a later phase."
+            f"Judged {view.judged} of {view.total}. Export and full summary arrive in a later phase."
         )
         return
 
+    _render_progress(view)
     _render_pair(view.prompt, view.response_a, view.response_b)
     _render_form(paths, view)

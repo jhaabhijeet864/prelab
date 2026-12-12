@@ -64,7 +64,8 @@ def _progress(judged: int, total: int) -> dict[str, object]:
         "pct": pct,
         "remaining": max(total - judged, 0),
         "release_ready": judged >= RELEASE_THRESHOLD,
-        "complete": total > 0 and judged >= total,
+        "complete": judged >= COMPLETION_TOTAL,
+        "all_judged": total > 0 and judged == total,
     }
 
 
@@ -101,7 +102,6 @@ def open_run(paths: RunPaths, seed: int = 0) -> AppView:
 
     return AppView(
         status="all_judged",
-        all_judged=True,
         **progress,
     )
 

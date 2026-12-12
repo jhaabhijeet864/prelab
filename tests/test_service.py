@@ -133,6 +133,7 @@ def test_open_run_reports_all_judged(paths):
     view = service.open_run(paths)
 
     assert view.status == "all_judged"
-    assert view.complete
-    assert view.all_judged
+    assert view.all_judged is True
+    assert view.complete is False  # fixture is 3 pairs; completion means >= 60
+    assert view.release_ready is False
     assert view.judged == view.total == 3

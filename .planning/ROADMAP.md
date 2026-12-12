@@ -1,8 +1,8 @@
-# Roadmap: Preference Lab
+﻿# Roadmap: Preference Lab
 
 ## Overview
 
-Preference Lab is built as five vertical phases that each deliver a working, verifiable capability. The journey starts with an end-to-end thin slice — a fixture run that validates pairs, presents one blind comparison, and durably appends a judgment — proving the data contract before anything is hardened. Phase 2 freezes the highest-risk seam: the manifest hash guard, seed-derived orientation, reason validation, resume, and atomic undo, so no real annotation happens under a moving protocol. Phase 3 builds the dataset factory: the Ollama pair generator, the validation CLI, and canonical/training exports with reconciliation tests. Phase 4 makes the app self-explanatory with in-app guidelines, a completion state, and the data contract docs. Phase 5 is the one clean annotation run and the release of a validated v1 dataset with honest single-annotator, small-n provenance.
+Preference Lab is built as five vertical phases that each deliver a working, verifiable capability. The journey starts with an end-to-end thin slice â€” a fixture run that validates pairs, presents one blind comparison, and durably appends a judgment â€” proving the data contract before anything is hardened. Phase 2 freezes the highest-risk seam: the manifest hash guard, seed-derived orientation, reason validation, resume, and atomic undo, so no real annotation happens under a moving protocol. Phase 3 builds the dataset factory: the Ollama pair generator, the validation CLI, and canonical/training exports with reconciliation tests. Phase 4 makes the app self-explanatory with in-app guidelines, a completion state, and the data contract docs. Phase 5 is the one clean annotation run and the release of a validated v1 dataset with honest single-annotator, small-n provenance.
 
 ## Phases
 
@@ -13,7 +13,7 @@ Preference Lab is built as five vertical phases that each deliver a working, ver
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: End-to-End Thin Slice** - Runnable app validating a fixture corpus, one blind comparison, durable judgment append
+- [x] **Phase 1: End-to-End Thin Slice** - Runnable app validating a fixture corpus, one blind comparison, durable judgment append
 - [ ] **Phase 2: Trustworthy Judgment Lifecycle** - Frozen commit/undo protocol: orientation, reasons, resume, undo, dataset integrity
 - [ ] **Phase 3: Dataset Factory & Exports** - Real 60-pair corpus generated and validated; reconciled JSONL/CSV/training exports
 - [ ] **Phase 4: Product Polish & Docs** - Self-explanatory annotation run: guidelines, completion state, README and data contract
@@ -43,11 +43,11 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 01-02: Core vertical slice — loader, deterministic presentation, append-only judgment store, and service orchestration, all Streamlit-free
+- [x] 01-02: Core vertical slice â€” loader, deterministic presentation, append-only judgment store, and service orchestration, all Streamlit-free
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
-- [ ] 01-03: Streamlit app with blind comparison form and progress, plus core tests and AppTest happy path
+- [x] 01-03: Streamlit app with blind comparison form and progress, plus core tests and AppTest happy path
 
 ### Phase 2: Trustworthy Judgment Lifecycle
 
@@ -67,7 +67,7 @@ Plans:
 Plans:
 
 - [ ] 02-01: Run manifest with write-once creation, raw-byte SHA-256 pinning, and startup/export hash guard
-- [ ] 02-02: Hardened judgment lifecycle — reason validator, duplicate guard, resume, atomic undo, truncated-tail repair, blocked-state UI
+- [ ] 02-02: Hardened judgment lifecycle â€” reason validator, duplicate guard, resume, atomic undo, truncated-tail repair, blocked-state UI
 - [ ] 02-03: Orientation truth-table, crash-injection, and AppTest lifecycle suites; annotation guidelines doc
 
 ### Phase 3: Dataset Factory & Exports
@@ -129,17 +129,19 @@ Plans:
 
 Plans:
 
-- [ ] 05-01: Run the annotation session to ≥50 judgments, finalize, validate, and commit the v1 release bundle
+- [ ] 05-01: Run the annotation session to â‰¥50 judgments, finalize, validate, and commit the v1 release bundle
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
+Phases execute in numeric order: 1 â†’ 2 â†’ 3 â†’ 4 â†’ 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. End-to-End Thin Slice | 1/3 | In Progress|  |
+| 1. End-to-End Thin Slice | 3/3 | Complete | 2026-12-12 |
 | 2. Trustworthy Judgment Lifecycle | 0/3 | Not started | - |
 | 3. Dataset Factory & Exports | 0/3 | Not started | - |
 | 4. Product Polish & Docs | 0/2 | Not started | - |
 | 5. Annotation Run & Release | 0/1 | Not started | - |
+
+
